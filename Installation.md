@@ -2,7 +2,7 @@
 
 ## Package manager
 
-Installation from repositories is only available for Solus-Project users which have enabled [`ashtray`](/doc/ashtray) repository:
+Installation from repositories is only available for Solus-Project users which have enabled [Theca](/doc/theca) repository:
 
 ```bash
 eopkg it -y paperboy
