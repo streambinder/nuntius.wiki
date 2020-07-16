@@ -31,40 +31,36 @@ accounts:
     url: "https://url.to/webmail"
 ```
 
-### Scheduling checks
+The application runs checks at a certain interval, configurable in seconds, using a dedicated flag:
 
-In order to make recurrent IMAP checks, there're multiple cron options. Below the implementation using systemd timers to run a check every 5 minutes:
-
-- Timer unit at `~/.config/systemd/user/paperboy.timer`
-
+```bash
+paperboy -c ~/.config/paperboy -i 60
 ```
-[Unit]
-Description=PaperBoy timer
 
-[Timer]
-Unit=paperboy.service
-OnCalendar=*-*-* *:00/5
-Persistent=true
-
-[Install]
-WantedBy=timers.target
-```
+### Configuring a service unit
 
 - Service unit at `~/.config/systemd/user/paperboy.service`
 
 ```
 [Unit]
 Description=PaperBoy service
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=%h/.local/bin/paperboy -c  %h/.config/paperboy
+ExecStart=paperboy -c  %h/.config/paperboy
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 - Enablement:
 
 ```bash
 systemctl --user daemon-reload
-systemctl --user enable paperboy.timer
-systemctl --user start paperboy.timer
+systemctl --user enable paperboy.service
+systemctl --user start paperboy.service
 ```
