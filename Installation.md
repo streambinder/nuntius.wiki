@@ -5,16 +5,15 @@
 Installation from repositories is only available for Solus-Project users which have enabled [Theca](/doc/theca) repository:
 
 ```bash
-eopkg it -y paperboy
+eopkg it -y nuntius
 ```
 
 ## Run latest source code
 
 ```bash
-git clone https://github.com/streambinder/paperboy.git
-cd paperboy
-make
-make install
+git clone https://github.com/streambinder/nuntius.git
+make -C nuntius
+make -C nuntius install
 ```
 
 ### Dependencies
