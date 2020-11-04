@@ -2,7 +2,7 @@
 
 ![](assets/sample.gif)
 
-Paperboy is a simple CLI application which sends a GTK notification when an email is received, allowing the user to just click on the callback button to open the webmail associated to the account.
+Nuntius (originally Paberboy) is a simple CLI application which sends a GTK notification when an email is received, allowing the user to just click on the callback button to open the webmail associated to the account.
 
 In order to do what's been described:
 
@@ -15,7 +15,7 @@ In order to do what's been described:
 Usage is very straightforward, as all the options are passed via a configuration file:
 
 ```bash
-paperboy -c ~/.config/paperboy
+nuntius -c ~/.config/nuntius
 ```
 
 The configuration is YAML-formatted and should respect the following sample structure:
@@ -34,22 +34,22 @@ accounts:
 The application runs checks at a certain interval, configurable in seconds, using a dedicated flag:
 
 ```bash
-paperboy -c ~/.config/paperboy -i 60
+nuntius -c ~/.config/nuntius -i 60
 ```
 
 ### Configuring a service unit
 
-- Service unit at `~/.config/systemd/user/paperboy.service`
+- Service unit at `~/.config/systemd/user/nuntius.service`
 
 ```
 [Unit]
-Description=PaperBoy service
+Description=Nuntius service
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=paperboy -c  %h/.config/paperboy
+ExecStart=nuntius -c  %h/.config/nuntius
 Restart=always
 RestartSec=10
 
@@ -61,6 +61,6 @@ WantedBy=multi-user.target
 
 ```bash
 systemctl --user daemon-reload
-systemctl --user enable paperboy.service
-systemctl --user start paperboy.service
+systemctl --user enable nuntius.service
+systemctl --user start nuntius.service
 ```
